@@ -1,0 +1,586 @@
+{
+	"info": {
+		"_postman_id": "1eca941a-d363-4a4c-b7bd-a8ee72b12dad",
+		"name": "softwareco",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "23974275"
+	},
+	"item": [
+		{
+			"name": "auth",
+			"item": [
+				{
+					"name": "signup",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"firstName\": \"Admin\",\n  \"lastName\": \"One\",\n  \"email\": \"admin@test.com\",\n  \"password\": \"123456\",\n  \"role\": \"68cba7bd8ca057c572f7a8ae\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/v1/auth/signup",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"signup"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"admin@test.com\",\n  \"password\": \"123456\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/v1/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "user",
+			"item": [
+				{
+					"name": "Create User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4Y2JhOGFiOTg1ZDk2ZjZiNTdmNzgyMyIsInJvbGUiOiI2OGNiYTdiZDhjYTA1N2M1NzJmN2E4YWUiLCJpYXQiOjE3NTgxNzc0OTAsImV4cCI6MTc1ODc4MjI5MH0.b5ZfZk4UKFEH7Oq92Krn18eJR2yU6GD30HOD_wefz-w",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"firstName\": \"Alice\",\n  \"lastName\": \"Smith\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"68cba7bd8ca057c572f7a8ae\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/v1/users",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"users"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Users",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4Y2JhOGFiOTg1ZDk2ZjZiNTdmNzgyMyIsInJvbGUiOiI2OGNiYTdiZDhjYTA1N2M1NzJmN2E4YWUiLCJpYXQiOjE3NTgxNzc0OTAsImV4cCI6MTc1ODc4MjI5MH0.b5ZfZk4UKFEH7Oq92Krn18eJR2yU6GD30HOD_wefz-w",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/api/v1/users?search=alice&page=1&limit=50",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"users"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "alice"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "50"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get User by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4Y2JhOGFiOTg1ZDk2ZjZiNTdmNzgyMyIsInJvbGUiOiI2OGNiYTdiZDhjYTA1N2M1NzJmN2E4YWUiLCJpYXQiOjE3NTgxNzc0OTAsImV4cCI6MTc1ODc4MjI5MH0.b5ZfZk4UKFEH7Oq92Krn18eJR2yU6GD30HOD_wefz-w",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/api/v1/users/68cba979985d96f6b57f782b",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"68cba979985d96f6b57f782b"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update User",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4Y2FjNTg0ZmZkNTgyMjZjMzdjNjYwYyIsImlhdCI6MTc1ODExOTQyMSwiZXhwIjoxNzU4NzI0MjIxfQ.UIVAs7XwN7hO0joybD-Pu3KpEBP3KD3mkAuPXYpR-1o",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"firstName\": \"AliceUpdated\",\n  \"lastName\": \"SmithUpdated\",\n  \"email\": \"alice.updated@example.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/v1/users/68cac6f8ffd58226c37c6610",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"68cac6f8ffd58226c37c6610"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "Bulk Update Same Data",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4Y2JhOGFiOTg1ZDk2ZjZiNTdmNzgyMyIsInJvbGUiOiI2OGNiYTdiZDhjYTA1N2M1NzJmN2E4YWUiLCJpYXQiOjE3NTgxNzc0OTAsImV4cCI6MTc1ODc4MjI5MH0.b5ZfZk4UKFEH7Oq92Krn18eJR2yU6GD30HOD_wefz-w",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"filter\": { \"lastName\": \"SmithUpdated\" },\n  \"update\": { \"lastName\": \"ABC\" }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/v1/users/bulk/same",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"bulk",
+								"same"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Bulk Update Different Data",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4Y2JhOGFiOTg1ZDk2ZjZiNTdmNzgyMyIsInJvbGUiOiI2OGNiYTdiZDhjYTA1N2M1NzJmN2E4YWUiLCJpYXQiOjE3NTgxNzc0OTAsImV4cCI6MTc1ODc4MjI5MH0.b5ZfZk4UKFEH7Oq92Krn18eJR2yU6GD30HOD_wefz-w",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"operations\": [\n    { \"userId\": \"68cba8ab985d96f6b57f7823\", \"update\": { \"firstName\": \"NewFirstName\" } },\n    { \"userId\": \"68cba979985d96f6b57f782b\", \"update\": { \"email\": \"newemail@example.com\" } }\n  ]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/v1/users/bulk/different",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"bulk",
+								"different"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Check User Access to Module",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4Y2JhOGFiOTg1ZDk2ZjZiNTdmNzgyMyIsInJvbGUiOiI2OGNiYTdiZDhjYTA1N2M1NzJmN2E4YWUiLCJpYXQiOjE3NTgxNzc0OTAsImV4cCI6MTc1ODc4MjI5MH0.b5ZfZk4UKFEH7Oq92Krn18eJR2yU6GD30HOD_wefz-w",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/api/v1/users/68cba8ab985d96f6b57f7823/check-access?module=roles",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"users",
+								"68cba8ab985d96f6b57f7823",
+								"check-access"
+							],
+							"query": [
+								{
+									"key": "module",
+									"value": "roles"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "role",
+			"item": [
+				{
+					"name": "Create Role",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4Y2JhOGFiOTg1ZDk2ZjZiNTdmNzgyMyIsInJvbGUiOiI2OGNiYTdiZDhjYTA1N2M1NzJmN2E4YWUiLCJpYXQiOjE3NTgxNzc0OTAsImV4cCI6MTc1ODc4MjI5MH0.b5ZfZk4UKFEH7Oq92Krn18eJR2yU6GD30HOD_wefz-w",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"roleName\": \"manager\",\n  \"accessModules\": [\"users\", \"roles\", \"reports\"]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/v1/roles",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"roles"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Roles",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4Y2JhOGFiOTg1ZDk2ZjZiNTdmNzgyMyIsInJvbGUiOiI2OGNiYTdiZDhjYTA1N2M1NzJmN2E4YWUiLCJpYXQiOjE3NTgxNzc0OTAsImV4cCI6MTc1ODc4MjI5MH0.b5ZfZk4UKFEH7Oq92Krn18eJR2yU6GD30HOD_wefz-w",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/api/v1/roles?search=man&page=1&limit=50",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"roles"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "man"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "50"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Role by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4Y2JhOGFiOTg1ZDk2ZjZiNTdmNzgyMyIsInJvbGUiOiI2OGNiYTdiZDhjYTA1N2M1NzJmN2E4YWUiLCJpYXQiOjE3NTgxNzc0OTAsImV4cCI6MTc1ODc4MjI5MH0.b5ZfZk4UKFEH7Oq92Krn18eJR2yU6GD30HOD_wefz-w",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/api/v1/roles/68cd1234abcd5678ef901234",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"roles",
+								"68cd1234abcd5678ef901234"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Role",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4Y2JhOGFiOTg1ZDk2ZjZiNTdmNzgyMyIsInJvbGUiOiI2OGNiYTdiZDhjYTA1N2M1NzJmN2E4YWUiLCJpYXQiOjE3NTgxNzc0OTAsImV4cCI6MTc1ODc4MjI5MH0.b5ZfZk4UKFEH7Oq92Krn18eJR2yU6GD30HOD_wefz-w",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"roleName\": \"superadmin\",\n  \"active\": true\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/v1/roles/68cbb73d098881a4080cee38",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"roles",
+								"68cbb73d098881a4080cee38"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Role",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4Y2JhOGFiOTg1ZDk2ZjZiNTdmNzgyMyIsInJvbGUiOiI2OGNiYTdiZDhjYTA1N2M1NzJmN2E4YWUiLCJpYXQiOjE3NTgxNzc0OTAsImV4cCI6MTc1ODc4MjI5MH0.b5ZfZk4UKFEH7Oq92Krn18eJR2yU6GD30HOD_wefz-w",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/api/v1/roles/68cbb73d098881a4080cee38",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"roles",
+								"68cbb73d098881a4080cee38"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Access Modules",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4Y2JhOGFiOTg1ZDk2ZjZiNTdmNzgyMyIsInJvbGUiOiI2OGNiYTdiZDhjYTA1N2M1NzJmN2E4YWUiLCJpYXQiOjE3NTgxNzc0OTAsImV4cCI6MTc1ODc4MjI5MH0.b5ZfZk4UKFEH7Oq92Krn18eJR2yU6GD30HOD_wefz-w",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"modules\": [\"dashboard\", \"analytics\"] \n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/v1/roles/68cbb73d098881a4080cee38/modules",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"roles",
+								"68cbb73d098881a4080cee38",
+								"modules"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Remove a Module",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4Y2JhOGFiOTg1ZDk2ZjZiNTdmNzgyMyIsInJvbGUiOiI2OGNiYTdiZDhjYTA1N2M1NzJmN2E4YWUiLCJpYXQiOjE3NTgxNzc0OTAsImV4cCI6MTc1ODc4MjI5MH0.b5ZfZk4UKFEH7Oq92Krn18eJR2yU6GD30HOD_wefz-w",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/api/v1/roles/68cbb73d098881a4080cee38/modules/analytics",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"v1",
+								"roles",
+								"68cbb73d098881a4080cee38",
+								"modules",
+								"analytics"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
